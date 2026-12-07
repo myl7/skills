@@ -7,13 +7,23 @@ description: Fix Dependabot security alerts in selected GitHub repositories. Ope
 
 Run one pass per invocation.
 Use the repositories named by the user.
-Otherwise, read the YAML file the user specifies, or use `${XDG_CONFIG_HOME:-$HOME/.config}/fix-dep-vuln/repos.yaml` by default.
+Otherwise, read the TOML file the user specifies, or use `${XDG_CONFIG_HOME:-$HOME/.config}/fix-dep-vuln/repos.toml` by default.
 
 | Configuration key | Value |
 | --- | --- |
 | `repositories` | List of repositories in `owner/repo` form. |
 | `pending_timeout_hours` | Hours to wait after first observing a pending result. Defaults to 24. |
 | `release_required_dev_dependencies` | Map of `owner/repo` to exact development dependency names that require a release. |
+
+For example:
+
+```toml
+repositories = ["owner/repo"]
+pending_timeout_hours = 24
+
+[release_required_dev_dependencies]
+"owner/repo" = ["example-package"]
+```
 
 If no repositories are listed, ask which ones to scan.
 A request to run the skill authorizes the steps below for those repositories.
