@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Sync"
+  short_description: "Audit and sync agents and Claude skills"
+  default_prompt: "Use $myl7-skill-sync to audit my personal skills and report which ones are shared with Claude Code."
