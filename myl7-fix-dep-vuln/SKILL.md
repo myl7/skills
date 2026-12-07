@@ -11,17 +11,17 @@ Otherwise, read the TOML file the user specifies, or use `${XDG_CONFIG_HOME:-$HO
 
 | Configuration key | Value |
 | --- | --- |
-| `repositories` | List of repositories in `owner/repo` form. |
+| `repos` | List of repositories in `owner/repo` form. |
 | `pending_timeout_hours` | Hours to wait after first observing a pending result. Defaults to 24. |
-| `release_required_dev_dependencies` | Map of `owner/repo` to exact development dependency names that require a release. |
+| `release_required_dev_deps` | Map of `owner/repo` to exact development dependency names that require a release. |
 
 For example:
 
 ```toml
-repositories = ["owner/repo"]
+repos = ["owner/repo"]
 pending_timeout_hours = 24
 
-[release_required_dev_dependencies]
+[release_required_dev_deps]
 "owner/repo" = ["example-package"]
 ```
 
@@ -56,7 +56,7 @@ If you cannot verify a dependency-only fix, stop work on that alert and report w
 
 | What changed | What to record in the PR |
 | --- | --- |
-| Only declared development dependencies and their transitive lockfile entries | No release needed, unless the user listed a dependency in `release_required_dev_dependencies`. |
+| Only declared development dependencies and their transitive lockfile entries | No release needed, unless the user listed a dependency in `release_required_dev_deps`. |
 | A runtime dependency | Check how the repository ships the fix. Name the package, image, or binary users need, or explain why they already receive the fix without a release. |
 | The release decision is unclear | Name the missing information and flag the decision for the user after merge. |
 
