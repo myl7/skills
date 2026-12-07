@@ -7,7 +7,6 @@ description: Audit personal skills in ~/.agents/skills and ~/.claude/skills, sha
 
 Keep the shared copy in `~/.agents/skills/<name>`.
 [Claude Code](https://code.claude.com/docs/en/skills) reads personal skills from `~/.claude/skills/`. Give it a same-name link to the shared copy.
-[Cursor](https://cursor.com/docs/skills) already reads the local user's `~/.agents/skills/`.
 
 ## Audit before making changes
 
