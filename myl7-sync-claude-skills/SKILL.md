@@ -1,5 +1,5 @@
 ---
-name: myl7-skill-sync
+name: myl7-sync-claude-skills
 description: Audit personal skills in ~/.agents/skills and ~/.claude/skills, share selected skills with Claude Code through symlinks, and clean up stale records on request.
 ---
 
