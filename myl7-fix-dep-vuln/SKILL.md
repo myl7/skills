@@ -31,7 +31,14 @@ Honor a narrower request such as review only.
 
 ## Find or resume your PR
 
-Read every page of open Dependabot alerts and your open repair PRs in each repository.
+Run `bash scripts/list-open-alerts.sh owner/repo [owner/repo ...]` from this skill's directory with all selected repositories.
+The script reads every page and prints a tab-separated status for each repository.
+An `open` status is followed by alert rows with the number, ecosystem, package, manifest, scope, relationship, severity, GHSA ID, affected range, first fixed version, and URL.
+A `clear` status means the query succeeded with no open alerts.
+An `error` status means GitHub CLI failed for that repository. Use its stderr to report the cause and continue with repositories that succeeded.
+If the script exits 127, report that `gh` is unavailable and recommend installing [GitHub CLI](https://cli.github.com/) and running `gh auth login`.
+
+Read every page of your open repair PRs in each repository.
 Also check your merged PRs for unfinished cleanup or release reminders, even if the alert has closed.
 
 Match an existing repair PR by repository, trusted author, source branch, and alert number in the PR body.
